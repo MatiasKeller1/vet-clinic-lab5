@@ -1,19 +1,13 @@
-# db/seeds.rb
-# ============================================================
-# VetClinic - Seed Data (Lab 3)
-# ============================================================
 
-puts "Limpiando base de datos..."
+puts "Clearing database..."
 Treatment.destroy_all
 Appointment.destroy_all
 Pet.destroy_all
 Vet.destroy_all
 Owner.destroy_all
 
-# ------------------------------------------------------------
-# OWNERS
-# ------------------------------------------------------------
-puts "Creando dueños..."
+
+puts "Creating owners..."
 
 owner1 = Owner.create!(
   first_name: "Camila",
@@ -39,14 +33,12 @@ owner3 = Owner.create!(
   address:    "Av. Vitacura 9012, Vitacura, Santiago"
 )
 
-# ------------------------------------------------------------
-# PETS
-# ------------------------------------------------------------
-puts "Creando mascotas..."
+
+puts "Creating pets..."
 
 pet1 = owner1.pets.create!(
   name:          "Toby",
-  species:       "Dog",
+  species:       "dog",
   breed:         "Golden Retriever",
   date_of_birth: Date.new(2020, 5, 14),
   weight:        28.5
@@ -54,7 +46,7 @@ pet1 = owner1.pets.create!(
 
 pet2 = owner1.pets.create!(
   name:          "Luna",
-  species:       "Cat",
+  species:       "cat",
   breed:         "Siamese",
   date_of_birth: Date.new(2021, 9, 3),
   weight:        4.2
@@ -62,7 +54,7 @@ pet2 = owner1.pets.create!(
 
 pet3 = owner2.pets.create!(
   name:          "Rocky",
-  species:       "Dog",
+  species:       "dog",
   breed:         "French Bulldog",
   date_of_birth: Date.new(2019, 2, 22),
   weight:        12.8
@@ -70,7 +62,7 @@ pet3 = owner2.pets.create!(
 
 pet4 = owner2.pets.create!(
   name:          "Coco",
-  species:       "Rabbit",
+  species:       "rabbit",
   breed:         "Holland Lop",
   date_of_birth: Date.new(2022, 7, 10),
   weight:        1.6
@@ -78,16 +70,14 @@ pet4 = owner2.pets.create!(
 
 pet5 = owner3.pets.create!(
   name:          "Mishi",
-  species:       "Cat",
+  species:       "cat",
   breed:         "Persian",
   date_of_birth: Date.new(2018, 11, 30),
   weight:        5.1
 )
 
-# ------------------------------------------------------------
-# VETS
-# ------------------------------------------------------------
-puts "Creando veterinarios..."
+
+puts "Creating vets..."
 
 vet1 = Vet.create!(
   first_name:     "Andrés",
@@ -113,116 +103,124 @@ vet3 = Vet.create!(
   specialization: "Dermatology"
 )
 
-# ------------------------------------------------------------
-# APPOINTMENTS
-# Status: 0=scheduled, 1=in_progress, 2=completed, 3=cancelled
-# ------------------------------------------------------------
-puts "Creando citas..."
+
+puts "Creating appointments..."
 
 appt1 = Appointment.create!(
-  pet: pet1, vet: vet1,
-  date: DateTime.new(2026, 3, 15, 10, 0),
-  reason: "Vacunación anual y control general",
-  status: 2
+  pet:    pet1,
+  vet:    vet1,
+  date:   1.month.ago.change(hour: 10, min: 0),
+  reason: "Annual vaccination and general check-up",
+  status: :completed
 )
 
 appt2 = Appointment.create!(
-  pet: pet3, vet: vet2,
-  date: DateTime.new(2026, 3, 22, 9, 30),
-  reason: "Cirugía de extracción de cuerpo extraño",
-  status: 2
+  pet:    pet3,
+  vet:    vet2,
+  date:   3.weeks.ago.change(hour: 9, min: 30),
+  reason: "Surgical removal of a foreign object",
+  status: :completed
 )
 
 appt3 = Appointment.create!(
-  pet: pet5, vet: vet3,
-  date: DateTime.new(2026, 4, 9, 11, 0),
-  reason: "Dermatitis recurrente y caída de pelo",
-  status: 1
+  pet:    pet5,
+  vet:    vet3,
+  date:   2.weeks.ago.change(hour: 11, min: 0),
+  reason: "Recurrent dermatitis and hair loss",
+  status: :completed
 )
 
 appt4 = Appointment.create!(
-  pet: pet2, vet: vet1,
-  date: DateTime.new(2026, 4, 18, 16, 30),
-  reason: "Control de peso y desparasitación",
-  status: 0
+  pet:    pet4,
+  vet:    vet1,
+  date:   5.days.ago.change(hour: 12, min: 0),
+  reason: "General check-up",
+  status: :cancelled
 )
 
 appt5 = Appointment.create!(
-  pet: pet4, vet: vet1,
-  date: DateTime.new(2026, 4, 5, 12, 0),
-  reason: "Chequeo general",
-  status: 3
+  pet:    pet2,
+  vet:    vet1,
+  date:   3.days.from_now.change(hour: 16, min: 30),
+  reason: "Weight control and deworming",
+  status: :scheduled
 )
 
 appt6 = Appointment.create!(
-  pet: pet1, vet: vet1,
-  date: DateTime.new(2026, 3, 29, 10, 30),
-  reason: "Control post-vacunación",
-  status: 2
+  pet:    pet1,
+  vet:    vet1,
+  date:   1.week.from_now.change(hour: 10, min: 30),
+  reason: "Post-vaccination check-up",
+  status: :scheduled
 )
 
-# ------------------------------------------------------------
-# TREATMENTS
-# ------------------------------------------------------------
-puts "Creando tratamientos..."
+appt7 = Appointment.create!(
+  pet:    pet3,
+  vet:    vet2,
+  date:   Time.current.change(hour: 14, min: 0),
+  reason: "Follow-up after surgery",
+  status: :in_progress
+)
+
+# 
+puts "Creating treatments..."
 
 appt1.treatments.create!(
-  name: "Vacuna séxtuple canina",
-  medication: "Nobivac DHPPi+L",
-  dosage: "1 ml subcutáneo",
-  notes: "Aplicación sin reacciones adversas. Próximo refuerzo en 12 meses.",
-  administered_at: DateTime.new(2026, 3, 15, 10, 15)
+  name:            "Canine hexavalent vaccine",
+  medication:      "Nobivac DHPPi+L",
+  dosage:          "1 ml subcutaneous",
+  notes:           "Applied without adverse reactions. Next booster in 12 months.",
+  administered_at: appt1.date + 15.minutes
 )
 
 appt1.treatments.create!(
-  name: "Antiparasitario interno",
-  medication: "Drontal Plus",
-  dosage: "1 comprimido por cada 10 kg",
-  notes: "Administrado vía oral. Repetir en 3 meses.",
-  administered_at: DateTime.new(2026, 3, 15, 10, 25)
+  name:            "Internal antiparasitic",
+  medication:      "Drontal Plus",
+  dosage:          "1 tablet per 10 kg",
+  notes:           "Administered orally. Repeat in 3 months.",
+  administered_at: appt1.date + 25.minutes
 )
 
 appt2.treatments.create!(
-  name: "Anestesia general",
-  medication: "Propofol + Isoflurano",
-  dosage: "4 mg/kg inducción",
-  notes: "Mantención estable durante toda la cirugía. Recuperación sin incidentes.",
-  administered_at: DateTime.new(2026, 3, 22, 9, 45)
+  name:            "General anesthesia",
+  medication:      "Propofol + Isoflurane",
+  dosage:          "4 mg/kg induction",
+  notes:           "Stable throughout the surgery. Uneventful recovery.",
+  administered_at: appt2.date + 15.minutes
 )
 
 appt2.treatments.create!(
-  name: "Antibiótico postoperatorio",
-  medication: "Amoxicilina + Ácido clavulánico",
-  dosage: "12.5 mg/kg cada 12 horas por 7 días",
-  notes: "Iniciar al día siguiente. Control en 10 días para retiro de puntos.",
-  administered_at: DateTime.new(2026, 3, 22, 11, 30)
+  name:            "Post-op antibiotic",
+  medication:      "Amoxicillin + Clavulanic acid",
+  dosage:          "12.5 mg/kg every 12h for 7 days",
+  notes:           "Start next day. Follow-up in 10 days for stitch removal.",
+  administered_at: appt2.date + 2.hours
 )
 
 appt3.treatments.create!(
-  name: "Tratamiento tópico antifúngico",
-  medication: "Ketoconazol shampoo 2%",
-  dosage: "Aplicar 2 veces por semana",
-  notes: "Dejar actuar 10 minutos antes de enjuagar. Evaluar respuesta en 3 semanas.",
-  administered_at: DateTime.new(2026, 4, 9, 11, 20)
+  name:            "Topical antifungal treatment",
+  medication:      "Ketoconazole shampoo 2%",
+  dosage:          "Apply 2 times per week",
+  notes:           "Leave for 10 minutes before rinsing. Reassess in 3 weeks.",
+  administered_at: appt3.date + 20.minutes
 )
 
-appt6.treatments.create!(
-  name: "Suplemento vitamínico",
-  medication: "Vitam Pet",
-  dosage: "5 ml diarios por 30 días",
-  notes: "Refuerzo inmunológico tras vacunación.",
-  administered_at: DateTime.new(2026, 3, 29, 10, 45)
+appt7.treatments.create!(
+  name:            "Post-surgery wound inspection",
+  medication:      "Chlorhexidine solution",
+  dosage:          "Topical, once daily",
+  notes:           "Wound healing well. Remove stitches next week.",
+  administered_at: appt7.date + 10.minutes
 )
 
-# ------------------------------------------------------------
-# Resumen
-# ------------------------------------------------------------
 puts ""
 puts "============================================"
-puts "Seed completado con éxito:"
+puts "Seed completed successfully:"
 puts "  Owners:       #{Owner.count}"
 puts "  Pets:         #{Pet.count}"
 puts "  Vets:         #{Vet.count}"
 puts "  Appointments: #{Appointment.count}"
+puts "    - upcoming: #{Appointment.upcoming.count}"
+puts "    - past:     #{Appointment.past.count}"
 puts "  Treatments:   #{Treatment.count}"
 puts "============================================"

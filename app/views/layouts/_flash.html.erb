@@ -1,0 +1,18 @@
+<%# Renders flash[:notice] and flash[:alert] as Bootstrap dismissible alerts. %>
+<%# Included in the application layout so it appears on every page. %>
+
+<% flash_config = {
+     notice: { css: "alert-success", icon: "bi-check-circle-fill"  },
+     alert:  { css: "alert-danger",  icon: "bi-exclamation-triangle-fill" }
+   } %>
+
+<% flash.each do |type, message| %>
+  <% config = flash_config[type.to_sym] %>
+  <% next if config.nil? || message.blank? %>
+
+  <div class="alert <%= config[:css] %> alert-dismissible fade show shadow-sm" role="alert">
+    <i class="bi <%= config[:icon] %> me-2"></i>
+    <%= message %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>
